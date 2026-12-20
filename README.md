@@ -16,7 +16,7 @@ The system uses the NSL-KDD dataset and provides an interactive dashboard where 
 - Evaluate models using Accuracy, Precision, Recall, and F1-Score.
 - Compare the performance of all four ML models.
 - Display prediction records in a results table.
-- Save prediction history in a SQL Server database.
+- Save prediction history in a Microsoft SQL Server database.
 - View the latest 10 analysis records.
 
 ## Machine Learning Algorithms
@@ -29,7 +29,7 @@ The system uses the NSL-KDD dataset and provides an interactive dashboard where 
 ## Technologies Used
 
 **Programming Language**
-- Python
+- Python 3.13
 
 **Machine Learning**
 - Scikit-learn
@@ -48,13 +48,14 @@ The system uses the NSL-KDD dataset and provides an interactive dashboard where 
 - Chart.js
 
 **Database**
-- Microsoft SQL Server
+- Microsoft SQL Server 2022
 - Django ORM
 
 **Development Tools**
 - Visual Studio Code
 - Google Colab
 - Git and GitHub
+- Git LFS
 
 ## Dataset
 
@@ -128,11 +129,13 @@ venv\Scripts\activate
 pip install -r requirements.txt
 ```
 
-The project also requires Django, mssql-django, and pyodbc.
-
 ### 4. Configure Microsoft SQL Server
 
-- Install Microsoft SQL Server.
+The project uses Microsoft SQL Server 2022 as its database.
+
+- Install Microsoft SQL Server 2022.
+- Install SQL Server Management Studio (SSMS).
+- Configure a SQL Server instance (for example, `.\SQLEXPRESS`).
 - Create a database named `NetworkIntrusionDB`.
 - Configure the database connection in `config/settings.py`.
 - Ensure the required SQL Server ODBC driver is installed.
@@ -157,12 +160,22 @@ http://127.0.0.1:8000/
 
 ## Model Evaluation Metrics
 
-The system evaluates machine learning models using:
+The system evaluates machine learning models using the following metrics:
 
-- **Accuracy:** Overall correct predictions.
-- **Precision:** Correct attack predictions among predicted attacks.
-- **Recall:** Actual attacks correctly identified.
-- **F1-Score:** Balance between precision and recall.
+- **Accuracy:** Measures the overall proportion of correct predictions.
+- **Precision:** Measures how many predicted attacks were actually attacks.
+- **Recall:** Measures how many actual attacks were correctly identified.
+- **F1-Score:** Represents the balance between precision and recall.
+
+## Model Storage
+
+The trained Machine Learning models are stored as `.pkl` files in the `ml_models/` directory.
+
+Git Large File Storage (Git LFS) is used to manage large model files that exceed GitHub's regular file size limit.
+
+## Project Status
+
+Machine Learning model training, Django web application development, SQL Server database integration, prediction functionality, model comparison, and prediction history have been implemented.
 
 ## Author
 
@@ -170,6 +183,4 @@ The system evaluates machine learning models using:
 
 GitHub: [salmantariq276](https://github.com/salmantariq276)
 
-## Project Status
-
-Machine Learning model training, Django web application development, database integration, and prediction history functionality have been implemented.
+GitHub Repository: [Network-Intrusion-Detection-System](https://github.com/salmantariq276/Network-Intrusion-Detection-System)
